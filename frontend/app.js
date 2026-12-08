@@ -248,6 +248,21 @@ async function renderProfile() {
   $(".profile-avatar").textContent = (user.nama || "S").trim().charAt(0).toUpperCase();
 }
 
+
+function renderTeamProfile() {
+  const members = [
+    ["Sean Benedict Umahag", "103012400087", "Team Member"],
+    ["Raniah Hasna Fadiyah", "103012430009", "Frontend · Team Profile"],
+    ["Ni Komang Cantik Marsali", "103012400319", "Team Member"],
+    ["Muhammad Hafizh Zahran", "103012430012", "Team Member"]
+  ];
+  $("#team-grid").innerHTML = members.map((member) =>
+    '<article class="card team-card"><div class="team-avatar">' + escapeHTML(member[0].charAt(0)) +
+    '</div><h2>' + escapeHTML(member[0]) + '</h2><p class="team-nim">' + escapeHTML(member[1]) +
+    '</p><span class="team-role">' + escapeHTML(member[2]) + '</span></article>'
+  ).join("");
+}
+
 async function renderPage(page) {
   setActivePage(page);
   try {
@@ -256,6 +271,7 @@ async function renderPage(page) {
     if (page === "courses") await renderCourses();
     if (page === "categories") await renderCategories();
     if (page === "profile") await renderProfile();
+    if (page === "team-profile") renderTeamProfile();
   } catch (error) {
     showError(error);
   }
