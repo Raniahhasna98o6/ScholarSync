@@ -1,0 +1,1 @@
+window.SCHOLARSYNC_DEMO_MODE = true;
