@@ -1,3 +1,4 @@
+sed -i '1i import os' ~/ScholarSync/backend/config/settings.py
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:
