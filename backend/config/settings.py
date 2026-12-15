@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 from pathlib import Path
 import os
+=======
+sed -i '1i import os' ~/ScholarSync/backend/config/settings.py
+DATABASE_URL = os.getenv("DATABASE_URL")
+>>>>>>> 601ba66bdec46847d1c4b9ae366a9d997a256b38
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-secret-key-change-in-prod")
@@ -54,7 +59,22 @@ DATABASES = {
         "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
         "PORT": os.environ.get("DB_PORT", "5432"),
     }
+<<<<<<< HEAD
 }
 
 STATIC_URL = "/static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+=======
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("DB_NAME", "scholarsync"),
+            "USER": os.getenv("DB_USER", "postgres"),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("DB_PORT", "5432"),
+            "CONN_MAX_AGE": 60,
+        }
+    }
+>>>>>>> 601ba66bdec46847d1c4b9ae366a9d997a256b38
